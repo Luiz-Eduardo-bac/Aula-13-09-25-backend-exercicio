@@ -1,0 +1,62 @@
+const express = require("express")
+const mysql = require("mysql2/promise")
+const bodyParser = require("body-parser")
+
+const app = express()
+const PORT = 3000
+
+app.use(bodyParser.json())
+
+const db = mysql.createPool({
+    user:"root",
+    host:"localhost",
+    database:"products",
+    password:"1234",
+    port:"3306"
+})
+
+
+app.get("/produtos", async(req,res) => {
+    try {
+        let [results] = await db.query("SELECT * FROM products")
+        res.status(200).send(results)
+
+    } catch (error) {
+        res.status(500).send(error)
+    }
+})
+
+app.get("/produtos/:id", async(req,res) => {
+    try {
+        let {id} = req.params
+        let [results] = await db.query("SELECT * FROM products WHERE id = ?",[id])
+        res.status(200).send(results)
+
+    } catch (error) {
+        res.status(500).send(error)
+    }
+})
+
+app.post("/produtos", async(req,res) => {
+    try {
+        let {name,value,size} = req.body
+        let product = await db.query("INSERT INTO products(name,value,size) VALUES(?,?,?)",[name,value,size])
+        res.status(201).send("Produto cadastrado com sucesso")
+    } catch (error) {
+        res.status(500).send(error)
+    }
+})
+
+
+
+db.getConnection((err) => {
+    if(err) {
+        console.log("Erro ao conectar no banco")
+        return
+    }
+    console.log("Conexão efetuada com banco")
+})
+
+app.listen(PORT, () => {
+    console.log(`Aplicação rodando na porta: ${PORT}`)
+})
