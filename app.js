@@ -47,7 +47,27 @@ app.post("/produtos", async(req,res) => {
     }
 })
 
+app.delete("/produtos/:id", async(req,res) => {
+    try {
+        let {id} = req.params
+        let [results] = await db.query("DELETE FROM  products WHERE id = ?",[id])
+        res.status(204).send("Produto deletado com sucesso")
 
+    } catch (error) {
+        res.status(500).send(error)
+    }
+})
+
+app.put("/produtos/:id", async(req,res) => {
+    try {
+        let {id} = req.params
+        let {name,value,size} = req.body
+        let product = await db.query("UPDATE products SET name = ?, value =? , size = ? WHERE id = ?",[name,value,size,id])
+        res.status(200).send("Produto Atualizado com sucesso")
+    } catch (error) {
+        res.status(500).send(error)
+    }
+})
 
 db.getConnection((err) => {
     if(err) {
