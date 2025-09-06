@@ -2,8 +2,8 @@ import * as productService from "../services/productService.js"
 
 export const index = async (req,res ) => {
     try {
-        const usuarios = await productService.index()
-        res.status(200).send(usuarios)
+        const products = await productService.index()
+        res.status(200).send(products)
     } catch (error) {
         res.status(500).send(error)
     }
@@ -12,8 +12,8 @@ export const index = async (req,res ) => {
 export const show = async (req,res ) => {
     try {
         let {id} = req.params
-        const usuarios = await productService.show(id)
-        res.status(200).send(usuarios)
+        const products = await productService.show(id)
+        res.status(200).send(products)
     } catch (error) {
         res.status(500).send(error)
     }
@@ -22,8 +22,29 @@ export const show = async (req,res ) => {
 export const create = async (req,res ) => {
     try {
         let {name,value,size} = req.body
-        const usuarios = await productService.create(name,value,size)
+        const products = await productService.create(name,value,size)
         res.status(200).send("Produto cadastrado com sucesso")
+    } catch (error) {
+        res.status(500).send(error)
+    }
+}
+
+export const destroy = async (req,res ) => {
+    try {
+        let {id} = req.params
+        const products = await productService.destroy(id)
+        res.status(200).send("Produto deletado com sucesso")
+    } catch (error) {
+        res.status(500).send(error)
+    }
+}
+
+export const update = async (req,res ) => {
+    try {
+        let {id} = req.params
+        let {name,value,size} = req.body
+        const products = await productService.update(name,value,size,id)
+        res.status(200).send(products)
     } catch (error) {
         res.status(500).send(error)
     }
